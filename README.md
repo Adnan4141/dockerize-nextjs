@@ -38,7 +38,7 @@ This project is dockerized and can be run using Docker.
 To run the development server in Docker:
 
 ```bash
-docker-compose -f docker-compose.dev.yml up
+docker compose -f docker-compose.dev.yml up
 ```
 
 Or build and run manually:
@@ -48,12 +48,12 @@ docker build -f Dockerfile.dev -t nextjs-dev .
 docker run -p 3000:3000 -v $(pwd):/app nextjs-dev
 ```
 
-### Production Mode
+### Production Mode (Local)
 
-To build and run the production image:
+To build and run the production image locally:
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 Or build and run manually:
@@ -64,6 +64,28 @@ docker run -p 3000:3000 nextjs-app
 ```
 
 The app will be available at [http://localhost:3000](http://localhost:3000)
+
+### VPS Deployment
+
+For production deployment on a VPS server with Nginx reverse proxy:
+
+```bash
+# Quick deploy
+./deploy.sh
+
+# Or manually
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+**See [VPS_DEPLOYMENT.md](./VPS_DEPLOYMENT.md) for complete VPS deployment guide.**
+
+The production setup includes:
+- Multi-stage Docker build for optimized image size
+- Nginx reverse proxy
+- Health checks
+- Automatic restarts
+- Logging configuration
+- Production-ready environment variables
 
 ## Deploy on Vercel
 
